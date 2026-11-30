@@ -6,7 +6,6 @@ import {
   Sword,
   Zap,
   TrendingUp,
-  Bot,
   Settings,
   Sparkles,
   Crosshair,
@@ -20,7 +19,7 @@ import { soundEngine } from '@/lib/sound'
 import { ambientAudio } from '@/lib/ambientAudio'
 import { UserProfileDTO } from '@/types/ipc'
 
-export type NavTab = 'dashboard' | 'calendar' | 'planner' | 'quests' | 'habits' | 'wheel' | 'progress' | 'focus' | 'rain' | 'ai' | 'settings'
+export type NavTab = 'dashboard' | 'calendar' | 'planner' | 'quests' | 'habits' | 'wheel' | 'progress' | 'focus' | 'rain' | 'settings'
 
 interface SidebarProps {
   currentTab: NavTab
@@ -113,15 +112,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab, profi
       activeBg: 'bg-neon-cyan/15 text-neon-cyan border-l-2 border-neon-cyan shadow-[inset_0_0_12px_rgba(34,211,238,0.2)]',
       badge: isRainPlaying ? 'LIVE' : 'AUDIO',
       badgeVariant: isRainPlaying ? ('green' as const) : ('cyan' as const),
-    },
-    {
-      id: 'ai' as NavTab,
-      label: 'AI Companion',
-      icon: Bot,
-      color: 'text-arcade-pink',
-      activeBg: 'bg-gradient-to-r from-primary/20 to-neon-pink/20 text-neon-pink border-l-2 border-neon-pink shadow-[inset_0_0_12px_rgba(236,72,153,0.2)]',
-      badge: 'GEMINI',
-      badgeVariant: 'pink' as const,
     },
   ]
 

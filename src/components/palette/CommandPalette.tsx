@@ -7,7 +7,6 @@ import {
   Sword,
   Zap,
   TrendingUp,
-  Bot,
   Settings,
   Sparkles,
   Volume2,
@@ -187,18 +186,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       color: 'text-neon-cyan',
       action: () => {
         onNavigate('rain')
-        onClose()
-      },
-    },
-    {
-      id: 'nav-ai',
-      title: 'Go to AI Companion',
-      subtitle: 'Quest architect & weekly AI mentor',
-      icon: Bot,
-      category: 'NAVIGATION',
-      color: 'text-neon-cyan',
-      action: () => {
-        onNavigate('ai')
         onClose()
       },
     },

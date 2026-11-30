@@ -8,7 +8,6 @@ import { QuestsView } from './features/quests/QuestsView'
 import { HabitsView } from './features/habits/HabitsView'
 import { ProgressView } from './features/progress/ProgressView'
 import { FocusView } from './features/focus/FocusView'
-import { AICompanionView } from './features/ai-companion/AICompanionView'
 import { SettingsView } from './features/settings/SettingsView'
 import { WheelOfLifeView } from './features/wheel-of-life/WheelOfLifeView'
 import { RainView } from './features/rain/RainView'
@@ -74,8 +73,6 @@ function AppShell({
         return <FocusView profile={profile} onRefreshProfile={refreshProfile} />
       case 'rain':
         return <RainView />
-      case 'ai':
-        return <AICompanionView onRefreshProfile={refreshProfile} onNavigateTab={setCurrentTab} />
       case 'settings':
         return <SettingsView onTriggerQuote={triggerQuote} profile={profile} refreshProfile={refreshProfile} />
       default:

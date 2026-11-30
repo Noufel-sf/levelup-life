@@ -20,7 +20,6 @@ import {
 } from 'lucide-react'
 import { RetroCard, RetroCardHeader, RetroCardTitle } from '@/components/8bit/RetroCard'
 import { RetroButton } from '@/components/8bit/RetroButton'
-import { RetroInput } from '@/components/8bit/RetroInput'
 import { RetroBadge } from '@/components/8bit/RetroBadge'
 import { WORLD_QUOTES, WorldQuote, getRandomQuote } from '@/lib/quotes'
 import { soundEngine } from '@/lib/sound'
@@ -68,7 +67,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   refreshProfile,
 }) => {
   const [settings, setSettings] = useState<UserSettingsDTO | null>(null)
-  const [apiKey, setApiKey] = useState('')
   const [saved, setSaved] = useState(false)
 
   // Notification configuration states
@@ -153,7 +151,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     if (window.electronAPI) {
       window.electronAPI.getSettings().then((s) => {
         setSettings(s)
-        if (s?.geminiApiKey) setApiKey(s.geminiApiKey)
       })
     }
   }, [])
@@ -169,7 +166,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     if (window.electronAPI) {
       try {
         const updated = await window.electronAPI.updateSettings({
-          geminiApiKey: apiKey.trim() || null,
           notifications: desktopEnabled,
         })
         setSettings(updated)
@@ -546,33 +542,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   Click
                 </RetroButton>
               </div>
-            </div>
-          </div>
-        </RetroCard>
-
-        {/* Gemini AI Configuration */}
-        <RetroCard variant="default">
-          <RetroCardHeader>
-            <div className="flex items-center space-x-2">
-              <Settings className="w-4 h-4 text-primary" />
-              <RetroCardTitle pixelFont>GEMINI AI CONFIGURATION</RetroCardTitle>
-            </div>
-          </RetroCardHeader>
-
-          <div className="space-y-3 font-mono">
-            <div>
-              <label className="block text-xs font-semibold text-muted mb-1">
-                Google Gemini API Key
-              </label>
-              <RetroInput
-                type="password"
-                placeholder="AIzaSy..."
-                value={apiKey}
-                onChange={(e) => setApiKey(e.target.value)}
-              />
-              <p className="text-[10px] text-muted/80 mt-1">
-                Securely encrypted and stored locally in SQLite. Used for AI Companion decomposition.
-              </p>
             </div>
           </div>
         </RetroCard>
