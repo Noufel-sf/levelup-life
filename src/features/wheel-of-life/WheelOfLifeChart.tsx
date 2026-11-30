@@ -32,10 +32,6 @@ export const WheelOfLifeChart: React.FC<WheelOfLifeChartProps> = ({
   // Start so the first slice is centered at top (12 o'clock)
   const startAngleOffset = -Math.PI / 2 - anglePerSlice / 2
 
-  // Average Score
-  const totalScore = pillars.reduce((sum, p) => sum + p.score, 0)
-  const avgScore = (totalScore / numSlices).toFixed(1)
-
   return (
     <div className="relative inline-flex items-center justify-center select-none">
       <svg
@@ -229,29 +225,21 @@ export const WheelOfLifeChart: React.FC<WheelOfLifeChartProps> = ({
         <circle
           cx={cx}
           cy={cy}
-          r={isCompact ? 24 : 20}
+          r={isCompact ? 18 : 20}
           fill="#0c0817"
           stroke="#22d3ee"
           strokeWidth="1.5"
           className="shadow-lg"
           style={{ filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.5))' }}
         />
-        {!isCompact && (
-          <circle cx={cx} cy={cy} r={6} fill="#ec4899" />
-        )}
+        <circle
+          cx={cx}
+          cy={cy}
+          r={isCompact ? 7 : 6}
+          fill="#ec4899"
+          style={{ filter: 'drop-shadow(0 0 6px #ec4899)' }}
+        />
       </svg>
-
-      {/* Central Metric Badge in Compact Mode (Clean, legible, no collision) */}
-      {isCompact && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-          <span className="font-pixel text-[12px] text-neon-cyan font-bold drop-shadow-[0_0_6px_rgba(34,211,238,0.7)] leading-none">
-            {avgScore}
-          </span>
-          <span className="text-[7px] font-mono uppercase text-muted-foreground tracking-widest mt-0.5">
-            /10
-          </span>
-        </div>
-      )}
     </div>
   )
 }

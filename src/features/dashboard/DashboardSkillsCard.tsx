@@ -67,17 +67,27 @@ export const DashboardSkillsCard: React.FC<DashboardSkillsCardProps> = ({
       {/* The Circle Alone (Centered, Uncluttered Hero) */}
       <div className="py-2 flex items-center justify-center relative">
         <div className="group-hover:scale-105 transition-transform duration-300">
-          <WheelOfLifeChart pillars={data.pillars} size={210} isCompact />
+          <WheelOfLifeChart
+            pillars={data.pillars}
+            size={210}
+            isCompact
+          />
         </div>
       </div>
 
       {/* Clean Simplified Footer */}
       <div className="mt-2 pt-2 border-t border-border/60 flex items-center justify-between text-[9px] text-muted-foreground">
         <span>Average: <strong className="text-neon-cyan font-bold">{avgScore} / 10</strong></span>
-        <span className="text-neon-cyan group-hover:text-white font-pixel flex items-center gap-1 transition-colors">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+          }}
+          className="text-neon-cyan hover:text-white font-pixel flex items-center gap-1 transition-colors cursor-pointer relative z-10"
+        >
           <span>EXPAND</span>
           <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-        </span>
+        </button>
       </div>
     </div>
   )

@@ -56,7 +56,7 @@ function AppShell({
   const renderContent = () => {
     switch (currentTab) {
       case 'dashboard':
-        return <DashboardView profile={profile} onRefreshProfile={refreshProfile} />
+        return <DashboardView profile={profile} onRefreshProfile={refreshProfile} onNavigateTab={setCurrentTab} />
       case 'calendar':
         return <CalendarView onRefreshProfile={refreshProfile} />
       case 'planner':
