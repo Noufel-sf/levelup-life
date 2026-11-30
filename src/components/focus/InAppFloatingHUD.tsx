@@ -61,9 +61,6 @@ export const InAppFloatingHUD: React.FC<InAppFloatingHUDProps> = ({
             <span className="font-pixel text-sm text-foreground tracking-wider font-bold">
               {timeFormatted}
             </span>
-            <span className="text-[8px] text-neon-pink uppercase px-1 py-0 border border-neon-pink/50 bg-neon-pink/10">
-              {MODE_CONFIGS[mode].label}
-            </span>
           </div>
           <p className="text-[10px] text-muted-foreground truncate max-w-[140px]" title={objectiveName}>
             {objectiveName}
