@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useMemo, ReactNode } from 'react'
 import { soundEngine } from '@/lib/sound'
+import { ambientAudio } from '@/lib/ambientAudio'
 import { TaskDTO, UserProfileDTO } from '@/types/ipc'
 
 export type TimerMode = 'FOCUS_25' | 'FOCUS_45' | 'FOCUS_60' | 'BREAK_5' | 'BREAK_15'
@@ -98,13 +99,24 @@ export const FocusProvider: React.FC<{ children: ReactNode; onRefreshProfile?: (
     setSecondsRemaining(MODE_CONFIGS[newMode].durationMin * 60)
   }
 
+  const maybeAutoPlayRain = () => {
+    if (!MODE_CONFIGS[mode].isBreak && ambientAudio.getState().autoPlayWithFocus) {
+      ambientAudio.start()
+    }
+  }
+
   const toggleTimer = () => {
     soundEngine.playClick()
-    setIsRunning((prev) => !prev)
+    setIsRunning((prev) => {
+      const next = !prev
+      if (next) maybeAutoPlayRain()
+      return next
+    })
   }
 
   const startTimer = () => {
     soundEngine.playClick()
+    maybeAutoPlayRain()
     setIsRunning(true)
   }
 

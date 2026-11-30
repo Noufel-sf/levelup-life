@@ -11,6 +11,7 @@ import { FocusView } from './features/focus/FocusView'
 import { AICompanionView } from './features/ai-companion/AICompanionView'
 import { SettingsView } from './features/settings/SettingsView'
 import { WheelOfLifeView } from './features/wheel-of-life/WheelOfLifeView'
+import { RainView } from './features/rain/RainView'
 import { QuoteNotificationToast } from './components/notifications/QuoteNotificationToast'
 import { AchievementToast } from './components/notifications/AchievementToast'
 import { CommandPalette } from './components/palette/CommandPalette'
@@ -71,6 +72,8 @@ function AppShell({
         return <ProgressView profile={profile} />
       case 'focus':
         return <FocusView profile={profile} onRefreshProfile={refreshProfile} />
+      case 'rain':
+        return <RainView />
       case 'ai':
         return <AICompanionView onRefreshProfile={refreshProfile} onNavigateTab={setCurrentTab} />
       case 'settings':

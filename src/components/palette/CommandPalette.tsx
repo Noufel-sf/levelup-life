@@ -17,8 +17,10 @@ import {
   X,
   Crosshair,
   Compass,
+  CloudRain,
 } from 'lucide-react'
 import { soundEngine } from '@/lib/sound'
+import { ambientAudio } from '@/lib/ambientAudio'
 import { NavTab } from '@/components/layout/Sidebar'
 import { TaskDTO, GoalDTO } from '@/types/ipc'
 import { useClickOutside } from '@/hooks/useClickOutside'
@@ -177,6 +179,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       },
     },
     {
+      id: 'nav-rain',
+      title: 'Go to Cyber Rain Deck',
+      subtitle: 'Synthesized rain, storm & ambient focus audio',
+      icon: CloudRain,
+      category: 'NAVIGATION',
+      color: 'text-neon-cyan',
+      action: () => {
+        onNavigate('rain')
+        onClose()
+      },
+    },
+    {
       id: 'nav-ai',
       title: 'Go to AI Companion',
       subtitle: 'Quest architect & weekly AI mentor',
@@ -213,6 +227,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       color: 'text-neon-pink',
       action: () => {
         onNavigate('focus')
+        onClose()
+      },
+    },
+    {
+      id: 'act-rain',
+      title: 'Toggle Rain Focus Soundscape',
+      subtitle: 'Play or pause background synthesized rain audio',
+      icon: CloudRain,
+      category: 'ACTIONS',
+      color: 'text-neon-cyan',
+      action: () => {
+        ambientAudio.toggle()
         onClose()
       },
     },

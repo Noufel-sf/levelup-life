@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import {
   LayoutDashboard,
   Calendar,
@@ -11,14 +11,16 @@ import {
   Sparkles,
   Crosshair,
   Compass,
+  CloudRain,
 } from 'lucide-react'
 import { RetroProgressBar } from '../8bit/RetroProgressBar'
 import { RetroBadge } from '../8bit/RetroBadge'
 import { PixelAvatar } from '@/components/character/PixelAvatar'
 import { soundEngine } from '@/lib/sound'
+import { ambientAudio } from '@/lib/ambientAudio'
 import { UserProfileDTO } from '@/types/ipc'
 
-export type NavTab = 'dashboard' | 'calendar' | 'planner' | 'quests' | 'habits' | 'wheel' | 'progress' | 'focus' | 'ai' | 'settings'
+export type NavTab = 'dashboard' | 'calendar' | 'planner' | 'quests' | 'habits' | 'wheel' | 'progress' | 'focus' | 'rain' | 'ai' | 'settings'
 
 interface SidebarProps {
   currentTab: NavTab
@@ -27,6 +29,12 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab, profile }) => {
+  const [isRainPlaying, setIsRainPlaying] = useState(() => ambientAudio.getState().isPlaying)
+
+  useEffect(() => {
+    return ambientAudio.subscribe((snap) => setIsRainPlaying(snap.isPlaying))
+  }, [])
+
   const navItems = [
     {
       id: 'dashboard' as NavTab,
@@ -96,6 +104,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab, profi
       activeBg: 'bg-neon-pink/15 text-neon-pink border-l-2 border-neon-pink shadow-[inset_0_0_12px_rgba(236,72,153,0.2)]',
       badge: '25M',
       badgeVariant: 'pink' as const,
+    },
+    {
+      id: 'rain' as NavTab,
+      label: 'Rain Audio',
+      icon: CloudRain,
+      color: 'text-neon-cyan',
+      activeBg: 'bg-neon-cyan/15 text-neon-cyan border-l-2 border-neon-cyan shadow-[inset_0_0_12px_rgba(34,211,238,0.2)]',
+      badge: isRainPlaying ? 'LIVE' : 'AUDIO',
+      badgeVariant: isRainPlaying ? ('green' as const) : ('cyan' as const),
     },
     {
       id: 'ai' as NavTab,
