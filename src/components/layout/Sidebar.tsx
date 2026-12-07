@@ -127,7 +127,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab, profi
         <div className="space-y-1">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-card flex items-center justify-center border-2 border-neon-cyan shadow-[0_0_15px_rgba(34,211,238,0.4)] p-0.5 arcade-float relative">
-              <img src="/logo.png" alt="LIFE OS" className="w-full h-full object-contain" />
+              <img src="./logo.png" alt="LIFE OS" className="w-full h-full object-contain" />
               {/* Corner accent pixel dots */}
               <span className="absolute -top-1 -right-1 w-1.5 h-1.5 bg-neon-pink shadow-[0_0_6px_#ec4899]" />
               <span className="absolute -bottom-1 -left-1 w-1.5 h-1.5 bg-neon-green shadow-[0_0_6px_#a3e635]" />

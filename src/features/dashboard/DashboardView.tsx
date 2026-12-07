@@ -223,7 +223,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="flex items-center space-x-4">
             <div className="w-16 h-16 bg-card border-2 border-neon-pink shadow-[0_0_20px_rgba(236,72,153,0.5)] p-1 shrink-0 flex items-center justify-center arcade-float">
-              <img src="/logo.png" alt="LIFE OS" className="w-full h-full object-contain" />
+              <img src="./logo.png" alt="LIFE OS" className="w-full h-full object-contain" />
             </div>
             <div>
               {/* Colorful Tag Row */}
