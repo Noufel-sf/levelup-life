@@ -30,6 +30,7 @@ interface SettingsViewProps {
   onTriggerQuote?: (quote?: WorldQuote) => void
   profile?: UserProfileDTO | null
   refreshProfile?: () => void
+  onReplayOnboarding?: () => void
 }
 
 const LANGUAGES = [
@@ -65,6 +66,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onTriggerQuote,
   profile,
   refreshProfile,
+  onReplayOnboarding,
 }) => {
   const [settings, setSettings] = useState<UserSettingsDTO | null>(null)
   const [saved, setSaved] = useState(false)
@@ -201,20 +203,37 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   return (
     <div className="space-y-6 pb-12 select-none">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-sm sm:text-base font-bold text-foreground font-pixel tracking-wider">
             System Settings
           </h2>
           <p className="text-xs text-muted-foreground font-mono mt-0.5">
-            Configure local preferences, Gemini API credentials & Worldwide Wisdom notifications
+            Configure operative identity, chiptune audio, data backups & Worldwide Wisdom notifications
           </p>
         </div>
-        {saved && (
-          <span className="font-pixel text-[10px] text-neon-green flex items-center bg-neon-green/10 border border-neon-green/40 px-2.5 py-1 shadow-[0_0_8px_rgba(163,230,53,0.3)]">
-            <ShieldCheck className="w-3.5 h-3.5 mr-1" /> SETTINGS PERSISTED
-          </span>
-        )}
+        <div className="flex items-center gap-2">
+          {onReplayOnboarding && (
+            <RetroButton
+              type="button"
+              variant="cyan"
+              size="sm"
+              pixelFont
+              onClick={() => {
+                soundEngine.playClick()
+                onReplayOnboarding()
+              }}
+            >
+              <Sparkles className="w-3.5 h-3.5 mr-1" />
+              Welcome Guide
+            </RetroButton>
+          )}
+          {saved && (
+            <span className="font-pixel text-[10px] text-neon-green flex items-center bg-neon-green/10 border border-neon-green/40 px-2.5 py-1 shadow-[0_0_8px_rgba(163,230,53,0.3)]">
+              <ShieldCheck className="w-3.5 h-3.5 mr-1" /> SETTINGS PERSISTED
+            </span>
+          )}
+        </div>
       </div>
 
       {/* Operative Identity & Prestige Title Customizer */}

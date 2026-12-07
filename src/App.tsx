@@ -14,6 +14,7 @@ import { RainView } from './features/rain/RainView'
 import { QuoteNotificationToast } from './components/notifications/QuoteNotificationToast'
 import { AchievementToast } from './components/notifications/AchievementToast'
 import { CommandPalette } from './components/palette/CommandPalette'
+import { WelcomeOnboarding, ONBOARDING_STORAGE_KEY } from './components/onboarding/WelcomeOnboarding'
 import { DesktopFloatingWidget } from './components/focus/DesktopFloatingWidget'
 import { InAppFloatingHUD } from './components/focus/InAppFloatingHUD'
 import { FocusProvider, useFocus } from './context/FocusContext'
@@ -31,6 +32,10 @@ function AppShell({
   setActiveAchievement,
   isCommandPaletteOpen,
   setIsCommandPaletteOpen,
+  isOnboardingOpen,
+  onCloseOnboarding,
+  onOpenOnboarding,
+  dashboardRefreshKey,
   currentTab,
   setCurrentTab,
 }: {
@@ -43,6 +48,10 @@ function AppShell({
   setActiveAchievement: (a: AchievementDTO | null) => void
   isCommandPaletteOpen: boolean
   setIsCommandPaletteOpen: React.Dispatch<React.SetStateAction<boolean>>
+  isOnboardingOpen: boolean
+  onCloseOnboarding: () => void
+  onOpenOnboarding: () => void
+  dashboardRefreshKey: number
   currentTab: NavTab
   setCurrentTab: (tab: NavTab) => void
 }) {
@@ -56,7 +65,7 @@ function AppShell({
   const renderContent = () => {
     switch (currentTab) {
       case 'dashboard':
-        return <DashboardView profile={profile} onRefreshProfile={refreshProfile} onNavigateTab={setCurrentTab} />
+        return <DashboardView key={dashboardRefreshKey} profile={profile} onRefreshProfile={refreshProfile} onNavigateTab={setCurrentTab} />
       case 'calendar':
         return <CalendarView onRefreshProfile={refreshProfile} />
       case 'planner':
@@ -74,9 +83,16 @@ function AppShell({
       case 'rain':
         return <RainView />
       case 'settings':
-        return <SettingsView onTriggerQuote={triggerQuote} profile={profile} refreshProfile={refreshProfile} />
+        return (
+          <SettingsView
+            onTriggerQuote={triggerQuote}
+            profile={profile}
+            refreshProfile={refreshProfile}
+            onReplayOnboarding={onOpenOnboarding}
+          />
+        )
       default:
-        return <DashboardView profile={profile} onRefreshProfile={refreshProfile} onNavigateTab={setCurrentTab} />
+        return <DashboardView key={dashboardRefreshKey} profile={profile} onRefreshProfile={refreshProfile} onNavigateTab={setCurrentTab} />
     }
   }
 
@@ -132,6 +148,14 @@ function AppShell({
         achievement={activeAchievement}
         onClose={() => setActiveAchievement(null)}
       />
+
+      {/* First-Time Welcome & Initialization Wizard */}
+      <WelcomeOnboarding
+        isOpen={isOnboardingOpen}
+        profile={profile}
+        onComplete={onCloseOnboarding}
+        onRefreshProfile={refreshProfile}
+      />
     </div>
   )
 }
@@ -142,6 +166,11 @@ export function App() {
   const [activeQuote, setActiveQuote] = useState<WorldQuote | null>(null)
   const [activeAchievement, setActiveAchievement] = useState<AchievementDTO | null>(null)
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false)
+  const [isOnboardingOpen, setIsOnboardingOpen] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false
+    return localStorage.getItem(ONBOARDING_STORAGE_KEY) !== 'true'
+  })
+  const [dashboardRefreshKey, setDashboardRefreshKey] = useState(0)
   const prevLevelRef = useRef<number | null>(null)
 
   const checkAchievements = async () => {
@@ -241,6 +270,13 @@ export function App() {
         setActiveAchievement={setActiveAchievement}
         isCommandPaletteOpen={isCommandPaletteOpen}
         setIsCommandPaletteOpen={setIsCommandPaletteOpen}
+        isOnboardingOpen={isOnboardingOpen}
+        onCloseOnboarding={() => {
+          setIsOnboardingOpen(false)
+          setDashboardRefreshKey((k) => k + 1)
+        }}
+        onOpenOnboarding={() => setIsOnboardingOpen(true)}
+        dashboardRefreshKey={dashboardRefreshKey}
         currentTab={currentTab}
         setCurrentTab={setCurrentTab}
       />
