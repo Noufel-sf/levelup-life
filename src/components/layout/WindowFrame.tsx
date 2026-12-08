@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Minus, Square, X, Activity, Sparkles, Volume2, VolumeX, Terminal } from 'lucide-react'
 import { soundEngine } from '@/lib/sound'
+import logoImg from '@/assets/logo.png'
 
 interface WindowFrameProps {
   onTriggerQuote?: () => void
@@ -37,7 +38,7 @@ export const WindowFrame: React.FC<WindowFrameProps> = ({ onTriggerQuote, onOpen
       <div className="flex items-center space-x-2.5 no-drag">
         <div className="w-6 h-6 bg-card border-2 border-neon-cyan flex items-center justify-center shadow-[0_0_10px_rgba(34,211,238,0.4)] p-0.5 relative">
           <img
-            src="./logo.png"
+            src={logoImg}
             alt="LIFE OS"
             className="w-full h-full object-contain"
           />

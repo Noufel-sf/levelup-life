@@ -1,7 +1,7 @@
 import { ipcMain, BrowserWindow, Notification, dialog, screen } from 'electron'
 import path from 'node:path'
 import fs from 'node:fs/promises'
-import { prisma } from '../db/prisma'
+import { prisma, initializeDatabase } from '../db/prisma'
 import { XPService } from '../services/XPService'
 import { WORLD_QUOTES, getRandomQuote, WorldQuote } from '../services/quotes'
 import { AIService } from '../services/aiService'
@@ -75,7 +75,11 @@ export function registerIpcHandlers(mainWindow: BrowserWindow) {
   })
 
   ipcMain.handle('profile:update', async (_, data) => {
-    const profile = await prisma.userProfile.findFirst()
+    let profile = await prisma.userProfile.findFirst()
+    if (!profile) {
+      await initializeDatabase()
+      profile = await prisma.userProfile.findFirst()
+    }
     if (!profile) throw new Error("Profile not found")
     return await prisma.userProfile.update({
       where: { id: profile.id },

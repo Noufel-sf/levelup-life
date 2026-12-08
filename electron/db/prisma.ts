@@ -49,9 +49,52 @@ export const prisma = new PrismaClient({
   },
 });
 
+async function ensureSchemaInitialized() {
+  try {
+    const tables: Array<{ name: string }> = await prisma.$queryRawUnsafe(
+      `SELECT name FROM sqlite_master WHERE type='table' AND name='UserProfile';`
+    );
+    if (tables && tables.length > 0) return;
+
+    const candidateInitPaths = [
+      path.resolve(process.cwd(), "prisma", "init.sql"),
+      process.resourcesPath
+        ? path.join(process.resourcesPath, "prisma-engine", "init.sql")
+        : "",
+    ].filter(Boolean);
+
+    const initSqlPath = candidateInitPaths.find((p) => fs.existsSync(p));
+    if (!initSqlPath) {
+      console.error("init.sql not found in:", candidateInitPaths);
+      return;
+    }
+
+    const rawSql = fs.readFileSync(initSqlPath, "utf-8").replace(/^\uFEFF/, "");
+    const statements = rawSql
+      .split(";")
+      .map((s) =>
+        s
+          .split("\n")
+          .filter((line) => !line.trim().startsWith("--"))
+          .join("\n")
+          .trim()
+      )
+      .filter(Boolean);
+
+    for (const stmt of statements) {
+      await prisma.$executeRawUnsafe(`${stmt};`);
+    }
+    console.log("SQLite schema initialized from init.sql");
+  } catch (err) {
+    console.error("Failed to ensure SQLite schema:", err);
+  }
+}
+
 // Seed defaults on initial launch
 export async function initializeDatabase() {
   try {
+    await ensureSchemaInitialized();
+
     let settings = await prisma.userSettings.findFirst();
     if (!settings) {
       settings = await prisma.userSettings.create({

@@ -22,6 +22,10 @@
       "from": "electron/generated/prisma",
       "to": "prisma-engine",
       "filter": ["*.node", "schema.prisma"]
+    },
+    {
+      "from": "prisma/init.sql",
+      "to": "prisma-engine/init.sql"
     }
   ],
   "afterPack": "./scripts/set-win-icon.cjs",

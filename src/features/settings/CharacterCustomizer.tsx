@@ -29,6 +29,7 @@ export const CharacterCustomizer: React.FC<CharacterCustomizerProps> = ({
   )
   const [isSaving, setIsSaving] = useState(false)
   const [savedSuccess, setSavedSuccess] = useState(false)
+  const [saveError, setSaveError] = useState<string | null>(null)
 
   useEffect(() => {
     if (profile) {
@@ -46,6 +47,7 @@ export const CharacterCustomizer: React.FC<CharacterCustomizerProps> = ({
     if (!window.electronAPI?.updateProfile) return
 
     setIsSaving(true)
+    setSaveError(null)
     try {
       await window.electronAPI.updateProfile({
         name: playerName.trim() || 'Player One',
@@ -56,8 +58,9 @@ export const CharacterCustomizer: React.FC<CharacterCustomizerProps> = ({
       setSavedSuccess(true)
       if (onProfileUpdated) onProfileUpdated()
       setTimeout(() => setSavedSuccess(false), 3000)
-    } catch (err) {
+    } catch (err: any) {
       console.error('Failed to update character profile:', err)
+      setSaveError(err?.message || 'Failed to save identity')
     } finally {
       setIsSaving(false)
     }
@@ -120,8 +123,9 @@ export const CharacterCustomizer: React.FC<CharacterCustomizerProps> = ({
           </div>
 
           {/* Quick Save Call-to-Action */}
-          <div className="shrink-0">
+          <div className="shrink-0 flex flex-col items-end gap-1">
             <RetroButton
+              type="button"
               variant={savedSuccess ? 'green' : 'cyan'}
               size="md"
               pixelFont
@@ -145,6 +149,12 @@ export const CharacterCustomizer: React.FC<CharacterCustomizerProps> = ({
             </RetroButton>
           </div>
         </div>
+
+        {saveError && (
+          <div className="p-2.5 bg-neon-pink/15 border border-neon-pink text-neon-pink text-[10px] font-mono break-all">
+            {saveError}
+          </div>
+        )}
 
         {/* Section 1: Operative Call-Sign Name */}
         <div className="space-y-2 bg-card/60 p-3.5 border border-border">
